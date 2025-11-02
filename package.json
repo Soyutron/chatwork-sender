@@ -1,0 +1,39 @@
+{
+  "name": "chatwork-sender",
+  "version": "1.0.0",
+  "description": "Chatwork 一斉送信ツール",
+  "main": "main.js",
+  "author": {
+  "name": "Soyu Kobayashi",
+  "email": "Kobayashi.soyu@gmail.com",
+  "url": "https://github.com/yourname"
+  },
+  "scripts": {
+    "start": "electron ."
+  },
+  "dependencies": {
+    "axios": "^1.13.1",
+    "form-data": "^4.0.4",
+    "json2csv": "^6.0.0-alpha.2"
+  },
+  "devDependencies": {
+    "electron": "^39.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.chatwork.sender",
+    "productName": "ChatworkSender",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*"
+    ],
+    "win": {
+      "target": "portable",
+      "icon": "icon.ico"
+    }
+  }
+}

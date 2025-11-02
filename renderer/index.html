@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>Chatwork 一斉送信ツール</title>
+  <style>
+    body {
+      font-family: "Segoe UI", "Hiragino Sans", sans-serif;
+      margin: 30px;
+      background: #f8f9fa;
+      color: #333;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+    }
+
+    textarea {
+      width: 100%;
+      height: 100px;
+      resize: vertical;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      padding: 8px;
+      font-size: 0.95em;
+      box-sizing: border-box;
+    }
+
+    button {
+      background-color: #0078d7;
+      border: none;
+      color: white;
+      padding: 8px 14px;
+      margin: 4px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9em;
+      transition: background-color 0.2s ease;
+    }
+
+    button:hover {
+      background-color: #005fa3;
+    }
+
+    label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .group-box {
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      background: #fff;
+      padding: 15px;
+      margin-bottom: 15px;
+      max-height: 700px;
+      overflow-y: auto;
+      font-size: 1em;
+    }
+
+    #rooms input[type="checkbox"] {
+      transform: scale(1.2);
+      margin-right: 8px;
+    }
+
+    #progress-container {
+      margin-top: 15px;
+    }
+
+    #progressBar {
+      width: 100%;
+      height: 16px;
+      border-radius: 6px;
+    }
+
+    #progressText {
+      margin-top: 5px;
+      font-size: 0.9em;
+      color: #0078d7;
+    }
+
+    #logArea {
+      background: #f2f2f2;
+      border-radius: 6px;
+      padding: 10px;
+      height: 150px;
+      overflow-y: auto;
+      font-size: 0.85em;
+      margin-top: 5px;
+    }
+
+    #pastLogs {
+      display: none;
+      background: #f8f8f8;
+      padding: 10px;
+      border-radius: 6px;
+      height: 200px;
+      overflow: auto;
+      margin-top: 10px;
+      font-size: 0.9em;
+    }
+
+    #status {
+      margin-top: 10px;
+      color: green;
+      font-weight: 600;
+    }
+
+    /* ⭐ お気に入りセクション */
+    #favGroupSection {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 10px 15px;
+      margin-bottom: 15px;
+    }
+
+    #favGroupSection select {
+      padding: 5px;
+      border-radius: 4px;
+      font-size: 0.9em;
+      margin-right: 5px;
+    }
+  </style>
+</head>
+<body>
+  <h2>💬 Chatwork 一斉送信ツール</h2>
+
+  <!-- ファイル選択 -->
+  <section>
+    <label>📂 ファイル選択</label>
+    <button id="selectFileBtn">📂 ファイルを選択</button>
+    <span id="fileName"></span>
+  </section>
+
+  <!-- メッセージ入力 -->
+  <section>
+    <label>📝 メッセージ</label>
+    <textarea id="message" placeholder="ここに送信メッセージを入力してください"></textarea>
+  </section>
+
+  <!-- ⭐ お気に入りグループ -->
+  <section id="favGroupSection">
+    <label>⭐ お気に入りグループ</label>
+    <select id="groupSetSelect"></select>
+    <button id="newGroupBtn">＋新規保存</button>
+    <button id="deleteGroupBtn">🗑️削除</button>
+  </section>
+
+  <!-- グループ選択 -->
+  <section>
+    <button id="selectAllBtn">全選択</button>
+    <button id="clearAllBtn">全解除</button>
+    <div id="rooms" class="group-box">読み込み中...</div>
+  </section>
+
+  <!-- アクションボタン -->
+  <section>
+    <button id="sendBtn">📤 一斉送信</button>
+    <button id="openConfig">⚙️ 設定</button>
+  </section>
+
+  <!-- 進捗・ログ -->
+  <section id="progress-container">
+    <progress id="progressBar" value="0" max="100"></progress>
+    <p id="progressText">待機中...</p>
+    <div id="logArea"></div>
+  </section>
+
+  <!-- 過去ログ -->
+  <section>
+    <button id="showLogsBtn">📜 過去ログを見る</button>
+    <pre id="pastLogs"></pre>
+  </section>
+
+  <p id="status"></p>
+
+  <script src="script.js"></script>
+</body>
+</html>

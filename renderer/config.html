@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>Chatwork 設定</title>
+  <style>
+    body {
+      font-family: "Segoe UI", "Hiragino Sans", sans-serif;
+      background-color: #fafafa;
+      margin: 0;
+      padding: 30px;
+      color: #333;
+    }
+
+    h3 {
+      margin-bottom: 20px;
+      font-size: 1.3em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      box-sizing: border-box;
+      margin-bottom: 15px;
+      font-size: 0.95em;
+    }
+
+    button {
+      padding: 8px 16px;
+      background-color: #0078d7;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.95em;
+      transition: background-color 0.2s ease;
+    }
+
+    button:hover {
+      background-color: #005fa3;
+    }
+
+    .footer {
+      margin-top: 20px;
+      font-size: 0.85em;
+      color: #777;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h3>⚙️ Chatwork 設定</h3>
+
+  <label for="token">APIトークン</label>
+  <input id="token" type="text" placeholder="Chatwork API Token を入力してください" />
+
+  <button id="saveBtn">💾 保存</button>
+
+  <div class="footer">この設定はローカルに保存されます。</div>
+
+  <script>
+    const tokenInput = document.getElementById("token");
+    const saveBtn = document.getElementById("saveBtn");
+
+    // 設定を読み込み
+    window.chatwork.getConfig().then(cfg => {
+      if (cfg.token) tokenInput.value = cfg.token;
+    });
+
+    // 保存ボタン
+    saveBtn.addEventListener("click", async () => {
+      const token = tokenInput.value.trim();
+      if (!token) {
+        alert("APIトークンを入力してください。");
+        return;
+      }
+
+      await window.chatwork.saveConfig({ token });
+      alert("設定を保存しました。");
+      window.close();
+    });
+  </script>
+</body>
+</html>

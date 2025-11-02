@@ -1,0 +1,96 @@
+dist/
+
+
+# =========================
+# OS / IDE 固有
+# =========================
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+*.iml
+
+# =========================
+# 依存ライブラリ
+# =========================
+node_modules/
+.pnp/
+.pnp.js
+
+# =========================
+# ビルド生成物
+# =========================
+dist/
+build/
+out/
+target/              # Maven/Gradle の成果物
+.gradle/
+.classpath
+.project
+.settings/
+
+# =========================
+# ログ / キャッシュ
+# =========================
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+.cache/
+coverage/
+.next/
+.angular/
+
+# =========================
+# 環境変数ファイル
+# =========================
+.env
+.env.local
+.env.*.local
+
+# サンプルのみコミットする（必須）
+# .env.example は除外しないこと！
+
+# =========================
+# Docker / Compose
+# =========================
+/docker-compose.override.yml
+/.docker/
+*.pid
+
+# =========================
+# OS一時ファイル
+# =========================
+~$*
+*.tmp
+*.bak
+
+# =========================
+# その他ツール
+# =========================
+# TypeScript
+*.tsbuildinfo
+
+# Java
+*.class
+*.jar
+*.war
+*.ear
+
+# Python 仮想環境（もし含まれるなら）
+venv/
+__pycache__/
+
+# =========================
+# セキュリティ観点
+# =========================
+# 秘密鍵や証明書を誤ってコミットしない
+*.pem
+*.key
+*.crt
+*.p12
+
+/src/generated/prisma
